@@ -5,12 +5,14 @@ import Overview from './Overview';
 import Shoots from './Shoots';
 import Submissions from './Submissions';
 import Settings from './Settings';
+import Invoices from './Invoices';
 import { BRAND } from '@/lib/constants';
 
 const TABS = [
   ['overview', 'Overzicht'],
   ['shoots', 'Shoots & links'],
   ['submissions', 'Inzendingen'],
+  ['invoices', 'Facturen'],
   ['settings', 'Instellingen & export'],
 ];
 
@@ -62,6 +64,7 @@ export default function Dashboard() {
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>
             {label}
             {k === 'submissions' && data?.totals?.to_review > 0 && <span className="badge warn" style={{ marginLeft: 6 }}>{data.totals.to_review}</span>}
+            {k === 'invoices' && data?.totals?.invoice_to_do > 0 && <span className="badge warn" style={{ marginLeft: 6 }}>{data.totals.invoice_to_do}</span>}
           </button>
         ))}
       </nav>
@@ -71,6 +74,7 @@ export default function Dashboard() {
         {data && tab === 'overview' && <Overview data={data} onOpen={openSubmissions} onGoShoots={() => setTab('shoots')} />}
         {data && tab === 'shoots' && <Shoots data={data} reload={reload} toast={setToast} onOpen={openSubmissions} />}
         {data && tab === 'submissions' && <Submissions data={data} reload={reload} toast={setToast} initialFilter={subFilter} />}
+        {data && tab === 'invoices' && <Invoices data={data} reload={reload} toast={setToast} />}
         {data && tab === 'settings' && <Settings data={data} reload={reload} toast={setToast} />}
       </main>
       {toast && <div className="toast" role="status">{toast}</div>}

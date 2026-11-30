@@ -69,12 +69,23 @@ Dezelfde deelnemer mag bij verschillende shoots (bijv. Casting én Officiële he
 - Tarief wijzigen: **Instellingen & export**. Een nieuw tarief geldt voor nieuwe inzendingen; bestaande inzendingen houden hun tarief.
 - De app rekent niets af; deelnemers zien dat de organisatie hen informeert over de betaling.
 
-## 7. Exporteren
+## 7. Facturen voor betaalde foto's
+
+Kiest een deelnemer extra (of alleen betaalde) foto's, dan vult ze in het formulier ook haar **e-mailadres** in. In het tabblad **Facturen** zie je al die bestellingen.
+
+1. **Verzoek versturen** – vink deelnemers aan (of klik *Selecteer alle zonder verzoek*) en klik **Verzoek mailen**. Ze krijgen een nette mail met een persoonlijke knop *Factuurgegevens invullen*. Geen e-mailadres bekend? Open de bestelling en kies **Link kopiëren** of **Via WhatsApp delen**.
+2. **Deelnemer vult in** – naam op de factuur (bij minderjarigen eventueel ouder/verzorger), eventueel bedrijfsnaam, adres, postcode, plaats, land, e-mail en telefoon. Jij krijgt daarvan direct een mail en het tabblad Facturen krijgt een oranje teller.
+3. **Overnemen in je facturatieprogramma** – open de bestelling: per gegeven staat een **Kopieer**-knop, plus *Kopieer adresblok*, *Kopieer alles*, de kant-en-klare **factuurregel** (bijv. *2 extra foto's – Casting Limburg (TLP011, TLP012) à € 15,00*) en het bedrag. Of exporteer alles in één keer naar Excel.
+4. **Markeer als gefactureerd** – vul eventueel je factuurnummer in. De link van de deelnemer toont daarna dat de factuur al gemaakt is.
+
+Statussen: *Nog geen verzoek* → *Wacht op gegevens* → *Gegevens ontvangen* (te factureren) → *Gefactureerd*. Gegevens via een ander kanaal ontvangen? Kies **Zelf invullen**. De mailtekst pas je aan via **Mailtekst aanpassen**.
+
+## 8. Exporteren
 
 - Tabblad **Inzendingen → Export Excel / Export CSV**: exporteert precies wat je op dat moment gefilterd hebt.
 - **Instellingen & export**: alle inzendingen, of het **voortgangsoverzicht** (verwacht, ontvangen, resterend, status en deadline per shoot/provincie).
 - Gebruik bij voorkeur Excel: dat opent direct netjes met de juiste kolommen.
 
-## 8. Na afloop
+## 9. Na afloop
 
 Archiveer afgeronde shoots. Exporteer wat je nodig hebt en verwijder daarna inzendingen die niet meer nodig zijn (AVG).

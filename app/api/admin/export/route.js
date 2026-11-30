@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs';
 import { handler } from '@/lib/api';
 import { listSubmissions, listShootsWithProgress } from '@/lib/service';
 import { formatShort } from '@/lib/time';
+import { listInvoices, invoiceExportRows, INVOICE_COLUMNS } from '@/lib/invoice';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -115,11 +116,17 @@ async function toXlsx(sheetName, columns, rows, textKeys, moneyKeys) {
 export const GET = handler(async (req) => {
   const params = Object.fromEntries(new URL(req.url).searchParams);
   const format = params.format === 'xlsx' ? 'xlsx' : 'csv';
-  const type = params.type === 'progress' ? 'progress' : 'submissions';
+  const type = ['progress', 'invoices'].includes(params.type) ? params.type : 'submissions';
   const stamp = new Date().toISOString().slice(0, 10);
 
   let columns, rows, sheet, textKeys, moneyKeys;
-  if (type === 'progress') {
+  if (type === 'invoices') {
+    columns = INVOICE_COLUMNS;
+    rows = invoiceExportRows((await listInvoices(params)).invoices);
+    sheet = 'Facturen';
+    textKeys = ['postal_code', 'phone', 'invoice_number', 'codes'];
+    moneyKeys = ['price_each', 'total'];
+  } else if (type === 'progress') {
     columns = PROGRESS_COLUMNS;
     rows = progressRows(await listShootsWithProgress());
     sheet = 'Voortgang';
@@ -133,7 +140,7 @@ export const GET = handler(async (req) => {
     moneyKeys = ['price_each', 'extra_total'];
   }
 
-  const filename = `fotoselectie-${type === 'progress' ? 'voortgang' : 'inzendingen'}-${stamp}.${format}`;
+  const filename = `fotoselectie-${{ progress: 'voortgang', invoices: 'facturen', submissions: 'inzendingen' }[type]}-${stamp}.${format}`;
   const body = format === 'xlsx'
     ? Buffer.from(await toXlsx(sheet, columns, rows, textKeys, moneyKeys))
     : toCsv(columns, rows);

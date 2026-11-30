@@ -5,7 +5,7 @@ import { BRAND, CATEGORY_LABELS, MAX_EXTRA_PHOTOS, PHOTO_PREFIX } from '@/lib/co
 import { validateSubmission, hasErrors, formatEuro, formatEuroShort } from '@/lib/validation';
 import { formatDateTime, TZ_CARIBBEAN } from '@/lib/time';
 
-const EMPTY = { first_name: '', last_name: '', category: '', photo: '', extras: [] };
+const EMPTY = { first_name: '', last_name: '', category: '', photo: '', extras: [], email: '' };
 
 function newKey() {
   try { return crypto.randomUUID(); } catch { return `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
@@ -51,6 +51,7 @@ export default function ParticipantForm({ token, shoot, price }) {
     province: shoot.province,
     photo_code: paid ? '' : form.photo,
     extra_photo_codes: form.extras,
+    email: form.extras.length ? form.email : '',
   }), [form, shoot.province, paid]);
 
   function set(field, value) {
@@ -247,6 +248,7 @@ export default function ParticipantForm({ token, shoot, price }) {
               {!paid && <><dt>Hoofdkeuze</dt><dd className="code">{PHOTO_PREFIX}{form.photo}</dd></>}
               <dt>{paid ? "Gekozen foto's" : "Extra foto's"}</dt>
               <dd>{extraCount ? <span className="code">{form.extras.map((d) => PHOTO_PREFIX + d).join(', ')}</span> : 'Geen'}</dd>
+              {extraCount > 0 && <><dt>E-mailadres</dt><dd>{payload.email.trim()}</dd></>}
             </dl>
             {costBox(`Je betaalt nu niets. De organisatie informeert je over de betaling van de ${paid ? '' : 'extra '}foto's.`)}
 
@@ -377,6 +379,16 @@ export default function ParticipantForm({ token, shoot, price }) {
             </button>
             {costBox(paid ? 'Dit bedrag wordt nu niet afgerekend.' : "Dit bedrag geldt alleen voor de extra foto's en wordt nu niet afgerekend.")}
           </div>
+
+          {extraCount > 0 && (
+            <div className="field">
+              <label className="label" htmlFor="email">E-mailadres<span className="req">*</span></label>
+              <input id="email" type="email" inputMode="email" autoComplete="email" className={`input${errors.email ? ' has-error' : ''}`}
+                value={form.email} aria-invalid={!!errors.email} onChange={(e) => set('email', e.target.value)} placeholder="naam@voorbeeld.nl" />
+              <div className="hint">Hierop ontvang je later een mail om je factuurgegevens in te vullen.</div>
+              {errors.email && <div className="error-text">{errors.email}</div>}
+            </div>
+          )}
 
           {serverError && <div className="alert alert-error" role="alert">{serverError}</div>}
 

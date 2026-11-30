@@ -190,7 +190,7 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
       setS(d);
       setF({
         shoot_id: d.shoot_id, participant_number: d.participant_number || '', first_name: d.first_name, last_name: d.last_name,
-        category: d.category, photo: digitsOnly(d.photo_code), extras: d.extra_photo_codes.map(digitsOnly), admin_note: d.admin_note || '',
+        category: d.category, photo: digitsOnly(d.photo_code), extras: d.extra_photo_codes.map(digitsOnly), admin_note: d.admin_note || '', email: d.email || '',
       });
     }).catch((e) => setErr(e.message));
   }, [id]);
@@ -204,7 +204,7 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
         method: 'PATCH',
         body: {
           shoot_id: f.shoot_id, participant_number: f.participant_number, first_name: f.first_name, last_name: f.last_name,
-          category: f.category, photo_code: f.photo, extra_photo_codes: f.extras, admin_note: f.admin_note, confirm_duplicate: confirm,
+          category: f.category, photo_code: f.photo, extra_photo_codes: f.extras, admin_note: f.admin_note, email: f.email, confirm_duplicate: confirm,
         },
       });
       onChanged('Inzending opgeslagen');
@@ -263,6 +263,7 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
                 <dt>Hoofdkeuze</dt><dd className="code">{s.photo_code || 'Geen (alleen betaalde foto\'s)'}</dd>
                 <dt>{s.photo_code ? "Extra foto's" : "Betaalde foto's"}</dt><dd className="code">{s.extra_photo_codes.length ? s.extra_photo_codes.join(', ') : '–'}</dd>
                 <dt>Aantal extra</dt><dd>{s.extra_photo_count} × {formatEuro(s.extra_photo_price_each)} = {formatEuro(s.extra_photo_total)}</dd>
+                {s.email && <><dt>E-mailadres</dt><dd>{s.email}</dd></>}
                 <dt>Ontvangen</dt><dd>{formatDateTime(s.submitted_at)}</dd>
                 {s.updated_at && <><dt>Laatst gewijzigd</dt><dd>{formatDateTime(s.updated_at)}</dd></>}
                 {s.admin_note && <><dt>Notitie</dt><dd style={{ fontWeight: 400 }}>{s.admin_note}</dd></>}
@@ -305,6 +306,11 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
                 <label className="label" htmlFor="e-ln">Achternaam</label>
                 <input id="e-ln" className={`input${fieldErr.last_name ? ' has-error' : ''}`} value={f.last_name} onChange={(e) => set('last_name', e.target.value)} />
               </div>
+            </div>
+            <div className="field">
+              <label className="label" htmlFor="e-mail">E-mailadres <span className="muted small" style={{ fontWeight: 400 }}>(voor de factuur)</span></label>
+              <input id="e-mail" type="email" className={`input${fieldErr.email ? ' has-error' : ''}`} value={f.email} onChange={(e) => set('email', e.target.value)} />
+              {fieldErr.email && <div className="error-text">{fieldErr.email}</div>}
             </div>
             {!shoots.find((sh) => sh.id === f.shoot_id)?.paid_only && (
               <div className="field">

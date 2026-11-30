@@ -56,6 +56,19 @@ app/globals.css            Kleuren en typografie (variabelen bovenaan)
 
 Het wachtwoord zelf wordt nergens opgeslagen.
 
+## Mail instellen (facturen)
+
+De verzoekmails voor factuurgegevens gaan via **Resend** (domein thelightportraits.nl is daar al geverifieerd).
+
+| Naam | Waarde |
+|---|---|
+| `RESEND_API_KEY` | een API-sleutel uit Resend (*API Keys → Create*, rechten: *Sending access*) |
+| `MAIL_FROM` | optioneel, standaard `The Light Portraits <info@thelightportraits.nl>` |
+| `MAIL_REPLY_TO` | optioneel, standaard het `ADMIN_EMAIL` |
+| `INVOICE_NOTIFY_EMAIL` | optioneel: waar de melding "factuurgegevens ontvangen" heen gaat (standaard `ADMIN_EMAIL`) |
+
+Na het toevoegen: Redeploy.
+
 ## Lokaal draaien (voor ontwikkelaars)
 
 ```
