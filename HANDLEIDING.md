@@ -78,6 +78,8 @@ Kiest een deelnemer extra (of alleen betaalde) foto's, dan vult ze in het formul
 3. **Overnemen in je facturatieprogramma** – open de bestelling: per gegeven staat een **Kopieer**-knop, plus *Kopieer adresblok*, *Kopieer alles*, de kant-en-klare **factuurregel** (bijv. *2 extra foto's – Casting Limburg (TLP011, TLP012) à € 15,00*) en het bedrag. Of exporteer alles in één keer naar Excel.
 4. **Markeer als gefactureerd** – vul eventueel je factuurnummer in. De link van de deelnemer toont daarna dat de factuur al gemaakt is.
 
+**Importeren in DigiBoox** – klik in Facturen op **Export voor DigiBoox**, kies een provincie (of alle) en wie je wilt exporteren (standaard: *gegevens ontvangen, nog niet gefactureerd*). Je krijgt een Excel-bestand in precies het formaat van het relatie-importbestand van DigiBoox (Naam, Contactpersoon, E-mailadres, Telefoonnummer, Adres, Postcode, Stad, Land, Kvk-nummer, Btw-nummer, Iban, Notities). Staat de factuur op een bedrijf of op een ouder/verzorger, dan komt de deelnemer bij *Contactpersoon*. In *Notities* staan de shoot, de fotonummers en het bedrag. Wie bij meerdere shoots bestelde, staat er één keer in.
+
 Statussen: *Nog geen verzoek* → *Wacht op gegevens* → *Gegevens ontvangen* (te factureren) → *Gefactureerd*. Gegevens via een ander kanaal ontvangen? Kies **Zelf invullen**. De mailtekst pas je aan via **Mailtekst aanpassen**.
 
 ## 8. Exporteren

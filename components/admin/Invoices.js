@@ -4,6 +4,7 @@ import { api, copyText } from './api';
 import { DetailFields, DETAIL_FIELDS } from '../InvoiceForm';
 import { formatEuro } from '@/lib/validation';
 import { formatShort } from '@/lib/time';
+import { PROVINCES } from '@/lib/constants';
 
 const STATUS_TABS = [
   ['open', 'Openstaand'],
@@ -37,6 +38,7 @@ export default function Invoices({ data, reload, toast }) {
   const [openId, setOpenId] = useState(null);
   const [sending, setSending] = useState(false);
   const [showTemplate, setShowTemplate] = useState(false);
+  const [showRelExport, setShowRelExport] = useState(false);
 
   useEffect(() => { const t = setTimeout(() => setQDebounced(q), 250); return () => clearTimeout(t); }, [q]);
 
@@ -84,6 +86,7 @@ export default function Invoices({ data, reload, toast }) {
       <div className="section-title" style={{ marginTop: 0 }}>
         <h2>Facturen betaalde foto&apos;s</h2>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button className="btn btn-sm btn-primary" onClick={() => setShowRelExport(true)}>Export voor DigiBoox</button>
           <button className="btn btn-sm btn-outline" onClick={() => setShowTemplate((v) => !v)}>{showTemplate ? 'Mailtekst sluiten' : 'Mailtekst aanpassen'}</button>
           <a className="btn btn-sm btn-outline" href={exportHref('xlsx')}>Export Excel</a>
           <a className="btn btn-sm btn-outline" href={exportHref('csv')}>Export CSV</a>
@@ -172,6 +175,8 @@ export default function Invoices({ data, reload, toast }) {
           </table>
         </div>
       )}
+
+      {showRelExport && <RelationExportModal onClose={() => setShowRelExport(false)} />}
 
       {openId && (
         <InvoiceModal id={openId} mailConfigured={!!res?.mail_configured} toast={toast}
@@ -379,5 +384,71 @@ function TemplateEditor({ toast }) {
         <button className="btn btn-primary">Opslaan</button>
       </div>
     </form>
+  );
+}
+
+const REL_SCOPES = [
+  ['received', 'Gegevens ontvangen, nog niet gefactureerd'],
+  ['with_details', 'Iedereen met ingevulde gegevens (ook al gefactureerd)'],
+  ['', "Alle bestellingen met betaalde foto's (ook zonder adres)"],
+];
+
+function RelationExportModal({ onClose }) {
+  const [province, setProvince] = useState('');
+  const [scope, setScope] = useState('received');
+  const [info, setInfo] = useState(null);
+
+  const qs = useMemo(() => {
+    const p = new URLSearchParams({ type: 'relations', format: 'xlsx' });
+    if (province) p.set('province', province);
+    if (scope) p.set('status', scope);
+    return p.toString();
+  }, [province, scope]);
+
+  useEffect(() => {
+    let live = true;
+    setInfo(null);
+    const p = new URLSearchParams(qs);
+    p.delete('type'); p.delete('format');
+    api(`/api/admin/invoices?${p.toString()}`).then((r) => {
+      if (!live) return;
+      const list = r.invoices;
+      setInfo({ n: list.length, noAddress: list.filter((x) => !x.invoice_details).length });
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [qs]);
+
+  return (
+    <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal" style={{ maxWidth: 520 }}>
+        <h2>Export voor DigiBoox</h2>
+        <p className="small muted" style={{ marginTop: 0 }}>Excel-bestand in het formaat van het relatie-importbestand van DigiBoox (Naam, Contactpersoon, E-mailadres, Telefoonnummer, Adres, Postcode, Stad, Land, Kvk-nummer, Btw-nummer, Iban, Notities).</p>
+        <div className="field">
+          <label className="label" htmlFor="rel-prov">Provincie / regio</label>
+          <select id="rel-prov" className="select input" value={province} onChange={(e) => setProvince(e.target.value)}>
+            <option value="">Alle provincies/regio&apos;s</option>
+            {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <span className="label">Wie?</span>
+          {REL_SCOPES.map(([k, l]) => (
+            <label key={k} className="check-row" style={{ marginTop: 8 }}>
+              <input type="radio" name="rel-scope" checked={scope === k} onChange={() => setScope(k)} /> {l}
+            </label>
+          ))}
+        </div>
+        <div className="hint" style={{ marginTop: 12 }}>
+          {info ? <>{info.n} bestelling{info.n === 1 ? '' : 'en'} in deze selectie{info.noAddress ? `, waarvan ${info.noAddress} nog zonder adresgegevens` : ''}. Wie bij meerdere shoots bestelde, staat er één keer in; alle bestellingen staan dan in de notities.</> : 'Tellen…'}
+        </div>
+        <div className="modal-actions">
+          <button className="btn btn-outline" onClick={onClose}>Sluiten</button>
+          <a className={`btn btn-primary${info && info.n === 0 ? ' disabled' : ''}`} aria-disabled={info?.n === 0}
+            href={info?.n === 0 ? undefined : `/api/admin/export?${qs}`} onClick={(e) => { if (info?.n === 0) e.preventDefault(); }}>
+            Download Excel
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }

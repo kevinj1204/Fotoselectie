@@ -2,7 +2,7 @@ import ExcelJS from 'exceljs';
 import { handler } from '@/lib/api';
 import { listSubmissions, listShootsWithProgress } from '@/lib/service';
 import { formatShort } from '@/lib/time';
-import { listInvoices, invoiceExportRows, INVOICE_COLUMNS } from '@/lib/invoice';
+import { listInvoices, invoiceExportRows, INVOICE_COLUMNS, relationRows, RELATION_COLUMNS } from '@/lib/invoice';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -100,27 +100,36 @@ function toCsv(columns, rows) {
   return '﻿' + lines.join('\r\n') + '\r\n';
 }
 
-async function toXlsx(sheetName, columns, rows, textKeys, moneyKeys) {
+async function toXlsx(sheetName, columns, rows, textKeys, moneyKeys, plain = false) {
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Miss Nederland fotoselectie';
-  const ws = wb.addWorksheet(sheetName, { views: [{ state: 'frozen', ySplit: 1 }] });
+  // plain: precies zoals het importtemplate van DigiBoox (geen opmaak, filters of vastgezette rij)
+  const ws = wb.addWorksheet(sheetName, plain ? {} : { views: [{ state: 'frozen', ySplit: 1 }] });
   ws.columns = columns;
   textKeys.forEach((k) => { ws.getColumn(k).numFmt = '@'; });
   moneyKeys.forEach((k) => { ws.getColumn(k).numFmt = '€ #,##0.00'; });
   rows.forEach((r) => ws.addRow(r));
-  ws.getRow(1).font = { bold: true };
-  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: columns.length } };
+  if (!plain) {
+    ws.getRow(1).font = { bold: true };
+    ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: columns.length } };
+  }
   return wb.xlsx.writeBuffer();
 }
 
 export const GET = handler(async (req) => {
   const params = Object.fromEntries(new URL(req.url).searchParams);
   const format = params.format === 'xlsx' ? 'xlsx' : 'csv';
-  const type = ['progress', 'invoices'].includes(params.type) ? params.type : 'submissions';
+  const type = ['progress', 'invoices', 'relations'].includes(params.type) ? params.type : 'submissions';
   const stamp = new Date().toISOString().slice(0, 10);
 
   let columns, rows, sheet, textKeys, moneyKeys;
-  if (type === 'invoices') {
+  if (type === 'relations') {
+    columns = RELATION_COLUMNS;
+    rows = relationRows((await listInvoices(params)).invoices);
+    sheet = 'Blad1';
+    textKeys = ['telefoon', 'postcode', 'kvk', 'btw', 'iban'];
+    moneyKeys = [];
+  } else if (type === 'invoices') {
     columns = INVOICE_COLUMNS;
     rows = invoiceExportRows((await listInvoices(params)).invoices);
     sheet = 'Facturen';
@@ -140,9 +149,12 @@ export const GET = handler(async (req) => {
     moneyKeys = ['price_each', 'extra_total'];
   }
 
-  const filename = `fotoselectie-${{ progress: 'voortgang', invoices: 'facturen', submissions: 'inzendingen' }[type]}-${stamp}.${format}`;
+  const slug = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  const filename = type === 'relations'
+    ? `relaties-import-${slug(params.province) || 'alle-provincies'}-${stamp}.${format}`
+    : `fotoselectie-${{ progress: 'voortgang', invoices: 'facturen', submissions: 'inzendingen' }[type]}-${stamp}.${format}`;
   const body = format === 'xlsx'
-    ? Buffer.from(await toXlsx(sheet, columns, rows, textKeys, moneyKeys))
+    ? Buffer.from(await toXlsx(sheet, columns, rows, textKeys, moneyKeys, type === 'relations'))
     : toCsv(columns, rows);
 
   return new Response(body, {
