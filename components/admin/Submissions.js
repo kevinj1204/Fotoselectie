@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api } from './api';
+import { api, copyText } from './api';
 import PhotoCodeInput from '../PhotoCodeInput';
 import { PROVINCES, PHOTO_PREFIX } from '@/lib/constants';
 import { formatEuro, digitsOnly } from '@/lib/validation';
@@ -21,6 +21,7 @@ export default function Submissions({ data, reload, toast, initialFilter }) {
   const [error, setError] = useState('');
   const [view, setView] = useState('grouped');
   const [openId, setOpenId] = useState(null);
+  const [copyFor, setCopyFor] = useState(null); // { title, rows }
 
   useEffect(() => {
     if (initialFilter) { setFilter({ ...DEFAULT_FILTER, ...initialFilter }); setQ(initialFilter.q || ''); }
@@ -104,6 +105,10 @@ export default function Submissions({ data, reload, toast, initialFilter }) {
           <button className={`btn btn-sm ${view === 'list' ? 'btn-primary' : 'btn-outline'}`} onClick={() => setView('list')}>Lijst</button>
           <a className="btn btn-sm btn-outline" href={exportHref('xlsx')}>Export Excel</a>
           <a className="btn btn-sm btn-outline" href={exportHref('csv')}>Export CSV</a>
+          <button className="btn btn-sm btn-primary" disabled={!list?.length}
+            onClick={() => setCopyFor({ title: filter.province || (filter.shoot_id ? data.shoots.find((x) => x.id === filter.shoot_id)?.name : '') || 'huidige selectie', rows: list })}>
+            Bestandsnamen kopiëren
+          </button>
         </div>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
@@ -117,7 +122,15 @@ export default function Submissions({ data, reload, toast, initialFilter }) {
         const misses = rows.filter((s) => s.category === 'Miss');
         return (
           <details className="group" key={p} open>
-            <summary><h3>{p}</h3><span className="badge">{rows.length}</span></summary>
+            <summary>
+              <h3>{p}</h3><span className="badge">{rows.length}</span>
+              {rows.length > 0 && (
+                <button className="btn btn-sm btn-outline" style={{ marginLeft: 'auto' }}
+                  onClick={(e) => { e.preventDefault(); setCopyFor({ title: p, rows }); }}>
+                  Bestandsnamen kopiëren
+                </button>
+              )}
+            </summary>
             {!rows.length && <div className="empty">Nog geen inzendingen</div>}
             {rows.length > 0 && (
               <>
@@ -138,6 +151,8 @@ export default function Submissions({ data, reload, toast, initialFilter }) {
           </details>
         );
       })}
+
+      {copyFor && <CopyFilenamesModal title={copyFor.title} rows={copyFor.rows} onClose={() => setCopyFor(null)} />}
 
       {openId && <SubmissionModal id={openId} shoots={data.shoots} onClose={() => setOpenId(null)} onChanged={afterChange} />}
     </>
@@ -347,6 +362,57 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
             </div>
           </form>
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Bestandsnamen kopiëren (zoeken in Finder / Verkenner)               */
+/* ------------------------------------------------------------------ */
+
+function CopyFilenamesModal({ title, rows, onClose }) {
+  const [which, setWhich] = useState('all');
+  const [copied, setCopied] = useState(false);
+
+  const codes = useMemo(() => {
+    const set = new Set();
+    for (const r of rows) {
+      if (which !== 'extra' && r.photo_code) set.add(r.photo_code);
+      if (which !== 'main') (r.extra_photo_codes || []).forEach((c) => set.add(c));
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
+  }, [rows, which]);
+
+  const text = codes.map((c) => `"${c}"`).join(' OR ');
+
+  return (
+    <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal" style={{ maxWidth: 640 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2 style={{ marginBottom: 0 }}>Bestandsnamen kopiëren</h2>
+          <button className="icon-btn" style={{ minWidth: 40, minHeight: 40 }} aria-label="Sluiten" onClick={onClose}>✕</button>
+        </div>
+        <div className="small muted" style={{ marginTop: 4 }}>{title} · {codes.length} bestand{codes.length === 1 ? '' : 'en'}</div>
+
+        <div className="seg" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginTop: 14 }} role="group" aria-label="Welke foto's">
+          {[['all', "Alle foto's"], ['main', 'Alleen hoofdkeuze'], ['extra', 'Alleen extra/betaald']].map(([k, l]) => (
+            <button key={k} type="button" aria-pressed={which === k} style={{ minHeight: 44 }} onClick={() => { setWhich(k); setCopied(false); }}>
+              <span style={{ fontSize: 14, color: 'var(--ink)' }}>{l}</span>
+            </button>
+          ))}
+        </div>
+
+        <textarea className="input copy-box" readOnly value={text} placeholder="Geen fotonummers in deze selectie."
+          rows={8} onFocus={(e) => e.target.select()} aria-label="Bestandsnamen" />
+        <div className="hint">Open de map met de foto&apos;s in Finder (Mac) of Verkenner (Windows), klik in het zoekveld en plak de lijst.</div>
+
+        <div className="modal-actions">
+          <button className="btn btn-primary" disabled={!codes.length}
+            onClick={async () => { if (await copyText(text)) setCopied(true); }}>
+            {copied ? 'Gekopieerd ✓' : 'Bestandsnamen kopiëren'}
+          </button>
+        </div>
       </div>
     </div>
   );

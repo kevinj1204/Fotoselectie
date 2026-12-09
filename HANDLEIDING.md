@@ -43,6 +43,7 @@ Iedere deelnemer telt één keer per shoot; de app herkent haar aan voor- en ach
 
 Tabblad **Inzendingen**
 
+- **Bestandsnamen kopiëren**: bij iedere provincie (en bovenaan voor je huidige filter) staat een knop die alle gekozen fotonummers klaarzet als `"TLP00054" OR "TLP00103" OR …`. Kies eventueel *Alleen hoofdkeuze* of *Alleen extra/betaald*, klik **Bestandsnamen kopiëren** en plak de lijst in het zoekveld van Finder (Mac) of Verkenner (Windows) in de map met de foto's.
 - **Per provincie**: per provincie aparte tabellen voor *Teens* en *Missen* met de gekozen foto. **Lijst**: alles in één tabel.
 - Filteren op provincie, shoot, Teen/Miss of *Te beoordelen*; zoeken op naam of fotonummer (bijv. `TLP00995`); sorteren op achternaam of datum.
 - Klik op een regel om de inzending te openen: hoofdkeuze, extra foto's, bedrag en tijdstip van ontvangst.

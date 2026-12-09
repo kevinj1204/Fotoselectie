@@ -244,3 +244,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
   .adm-top h1 { font-size: 17px; }
   .stat .v { font-size: 24px; }
 }
+
+/* Bestandsnamen kopiëren */
+.copy-box { margin-top: 12px; font-size: 15px; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.group > summary .btn { font-family: var(--font-sans); }
