@@ -68,7 +68,7 @@ export default function Submissions({ data, reload, toast, initialFilter }) {
   return (
     <>
       <div className="toolbar">
-        <input className="input" type="search" placeholder="Zoek op naam of fotonummer (bv. TLP024)" value={q} onChange={(e) => setQ(e.target.value)} style={{ flexBasis: 300 }} aria-label="Zoeken" />
+        <input className="input" type="search" placeholder="Zoek op naam of fotonummer (bv. TLP00995)" value={q} onChange={(e) => setQ(e.target.value)} style={{ flexBasis: 300 }} aria-label="Zoeken" />
         <select className="select input" value={filter.province} onChange={(e) => setFilter((f) => ({ ...f, province: e.target.value, shoot_id: '' }))} aria-label="Provincie">
           <option value="">Alle provincies/regio&apos;s</option>
           {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
@@ -315,7 +315,7 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
             {!shoots.find((sh) => sh.id === f.shoot_id)?.paid_only && (
               <div className="field">
                 <span className="label">Hoofdkeuze</span>
-                <PhotoCodeInput id="e-photo" value={f.photo} onChange={(v) => set('photo', v)} error={fieldErr.photo_code} />
+                <PhotoCodeInput strict={false} id="e-photo" value={f.photo} onChange={(v) => set('photo', v)} error={fieldErr.photo_code} />
               </div>
             )}
             <div className="field">
@@ -323,7 +323,7 @@ function SubmissionModal({ id, shoots, onClose, onChanged }) {
               {fieldErr.extra_general && <div className="error-text">{fieldErr.extra_general}</div>}
               {f.extras.map((d, i) => (
                 <div className="extra-row" key={i}>
-                  <PhotoCodeInput id={`e-extra-${i}`} value={d} showPreview={false} error={fieldErr.extra?.[i]}
+                  <PhotoCodeInput strict={false} id={`e-extra-${i}`} value={d} showPreview={false} error={fieldErr.extra?.[i]}
                     onChange={(v) => setF((x) => { const extras = [...x.extras]; extras[i] = v; return { ...x, extras }; })} />
                   <button type="button" className="icon-btn" aria-label="Verwijderen" onClick={() => setF((x) => ({ ...x, extras: x.extras.filter((_, j) => j !== i) }))}>✕</button>
                 </div>

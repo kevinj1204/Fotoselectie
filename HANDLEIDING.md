@@ -26,6 +26,8 @@ Bij iedere shoot: **Link kopiëren**, **WhatsApp** (kant-en-klaar bericht met li
 - **Nieuwe link genereren** (in *Bewerken*) maakt de oude link onbruikbaar; alleen gebruiken als een link verkeerd terecht is gekomen.
 - **Archiveren**: de link werkt niet meer, inzendingen blijven bewaard. Terugzetten kan altijd.
 
+**Fotonummers:** deelnemers moeten het nummer altijd invullen als **TLP + 5 cijfers**, zoals `TLP00995`. TLP staat al vast in het veld; ze typen alleen de 5 cijfers, inclusief de nullen vooraan. Een teller (bijv. 3/5) en een duidelijke foutmelding voorkomen te korte nummers. Plakken van een volledig nummer (`TLP00995`) werkt ook.
+
 ## 3. Voortgang volgen
 
 Tabblad **Overzicht**: totalen bovenaan (inzendingen, Teens, Missen, extra foto's en totaalbedrag) en per provincie/regio iedere actieve shoot met:
@@ -42,7 +44,7 @@ Iedere deelnemer telt één keer per shoot; de app herkent haar aan voor- en ach
 Tabblad **Inzendingen**
 
 - **Per provincie**: per provincie aparte tabellen voor *Teens* en *Missen* met de gekozen foto. **Lijst**: alles in één tabel.
-- Filteren op provincie, shoot, Teen/Miss of *Te beoordelen*; zoeken op naam of fotonummer (bijv. `TLP024`); sorteren op achternaam of datum.
+- Filteren op provincie, shoot, Teen/Miss of *Te beoordelen*; zoeken op naam of fotonummer (bijv. `TLP00995`); sorteren op achternaam of datum.
 - Klik op een regel om de inzending te openen: hoofdkeuze, extra foto's, bedrag en tijdstip van ontvangst.
 - **Aanpassen**: fouten corrigeren (bijv. spelfout in de naam, andere foto of verkeerde shoot). Hier kun je desgewenst ook zelf een deelnemernummer toevoegen; deelnemers zien dat veld niet. Het bedrag voor extra foto's wordt automatisch herberekend.
 - **Verwijderen**: na bevestiging definitief weg.
@@ -75,7 +77,7 @@ Kiest een deelnemer extra (of alleen betaalde) foto's, dan vult ze in het formul
 
 1. **Verzoek versturen** – vink deelnemers aan (of klik *Selecteer alle zonder verzoek*) en klik **Verzoek mailen**. Ze krijgen een nette mail met een persoonlijke knop *Factuurgegevens invullen*. Geen e-mailadres bekend? Open de bestelling en kies **Link kopiëren** of **Via WhatsApp delen**.
 2. **Deelnemer vult in** – naam op de factuur (bij minderjarigen eventueel ouder/verzorger), eventueel bedrijfsnaam, adres, postcode, plaats, land, e-mail en telefoon. Jij krijgt daarvan direct een mail en het tabblad Facturen krijgt een oranje teller.
-3. **Overnemen in je facturatieprogramma** – open de bestelling: per gegeven staat een **Kopieer**-knop, plus *Kopieer adresblok*, *Kopieer alles*, de kant-en-klare **factuurregel** (bijv. *2 extra foto's – Casting Limburg (TLP011, TLP012) à € 15,00*) en het bedrag. Of exporteer alles in één keer naar Excel.
+3. **Overnemen in je facturatieprogramma** – open de bestelling: per gegeven staat een **Kopieer**-knop, plus *Kopieer adresblok*, *Kopieer alles*, de kant-en-klare **factuurregel** (bijv. *2 extra foto's – Casting Limburg (TLP00011, TLP00012) à € 15,00*) en het bedrag. Of exporteer alles in één keer naar Excel.
 4. **Markeer als gefactureerd** – vul eventueel je factuurnummer in. De link van de deelnemer toont daarna dat de factuur al gemaakt is.
 
 **Importeren in DigiBoox** – klik in Facturen op **Export voor DigiBoox**, kies een provincie (of alle) en wie je wilt exporteren (standaard: *gegevens ontvangen, nog niet gefactureerd*). Je krijgt een Excel-bestand in precies het formaat van het relatie-importbestand van DigiBoox (Naam, Contactpersoon, E-mailadres, Telefoonnummer, Adres, Postcode, Stad, Land, Kvk-nummer, Btw-nummer, Iban, Notities). Staat de factuur op een bedrijf of op een ouder/verzorger, dan komt de deelnemer bij *Contactpersoon*. In *Notities* staan de shoot, de fotonummers en het bedrag. Wie bij meerdere shoots bestelde, staat er één keer in.

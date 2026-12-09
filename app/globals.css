@@ -119,6 +119,7 @@ button { font: inherit; }
   flex: 1; border: 0; outline: none; font-size: 20px; padding: 12px 14px; min-height: 52px; letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums; min-width: 0; background: transparent; color: var(--ink);
 }
+.code-count { display: flex; align-items: center; padding: 0 14px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .code-preview { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .code-preview b { color: var(--ink); letter-spacing: 0.05em; }
 .extra-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }

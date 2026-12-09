@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PhotoCodeInput from './PhotoCodeInput';
-import { BRAND, CATEGORY_LABELS, MAX_EXTRA_PHOTOS, PHOTO_PREFIX } from '@/lib/constants';
+import { BRAND, CATEGORY_LABELS, MAX_EXTRA_PHOTOS, PHOTO_PREFIX, PHOTO_DIGITS, PHOTO_EXAMPLE } from '@/lib/constants';
 import { validateSubmission, hasErrors, formatEuro, formatEuroShort } from '@/lib/validation';
 import { formatDateTime, TZ_CARIBBEAN } from '@/lib/time';
 
@@ -295,7 +295,7 @@ export default function ParticipantForm({ token, shoot, price }) {
         {shoot.gallery_url && (
           <div className="card gallery-card">
             <h2>1. Kies je favoriete foto</h2>
-            <p className="muted">Zoek je favoriete foto in de galerij en vul hieronder het TLP-fotonummer in.</p>
+            <p className="muted">Zoek je favoriete foto in de galerij en vul hieronder het fotonummer in. Dat ziet er altijd zo uit: <strong className="code">{PHOTO_PREFIX}{PHOTO_EXAMPLE}</strong> ({PHOTO_PREFIX} + {PHOTO_DIGITS} cijfers).</p>
             <a className="btn btn-accent btn-block" href={shoot.gallery_url} target="_blank" rel="noopener noreferrer">
               Bekijk de foto&apos;s in Shootstack ↗
             </a>
@@ -355,7 +355,7 @@ export default function ParticipantForm({ token, shoot, price }) {
                 <div className="alert alert-warn small" style={{ marginTop: 0, marginBottom: 4 }}>
                   Bij deze shoot zijn alle foto&apos;s betaald: <strong>{formatEuro(price)} per foto</strong>. Kies er minimaal één.
                 </div>
-                <div className="hint" style={{ marginTop: 0 }}>Typ alleen de cijfers, bijvoorbeeld 024 → TLP024.</div>
+                <div className="hint" style={{ marginTop: 0 }}>Typ de {PHOTO_DIGITS} cijfers na {PHOTO_PREFIX}, bijvoorbeeld {PHOTO_EXAMPLE} → {PHOTO_PREFIX}{PHOTO_EXAMPLE}.</div>
               </>
             ) : (
               <>
