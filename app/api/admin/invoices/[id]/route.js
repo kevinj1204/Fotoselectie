@@ -1,6 +1,6 @@
 import { handler, json, readJson, baseUrlFrom } from '@/lib/api';
 import { HttpError } from '@/lib/service';
-import { getInvoice, ensureInvoiceToken, invoiceUrl, markRequestedManually, adminSaveDetails, setInvoiced } from '@/lib/invoice';
+import { getInvoice, ensureInvoiceToken, invoiceUrl, markRequestedManually, adminSaveDetails, setInvoiced, adminSetEmail } from '@/lib/invoice';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +21,8 @@ export const POST = handler(async (req, { params }) => {
     case 'save_details':
       await adminSaveDetails(id, body.details || {});
       return json({ ok: true });
+    case 'set_email':
+      return json({ email: await adminSetEmail(id, body.email) });
     case 'mark_invoiced':
       await setInvoiced(id, true, body.invoice_number);
       return json({ ok: true });

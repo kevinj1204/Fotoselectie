@@ -201,6 +201,7 @@ function InvoiceModal({ id, mailConfigured, onClose, onChanged, onSend, toast })
   const [values, setValues] = useState({});
   const [fieldErr, setFieldErr] = useState({});
   const [invNr, setInvNr] = useState('');
+  const [editEmail, setEditEmail] = useState(null); // null = niet aan het bewerken
 
   const fetchIt = useCallback(async () => {
     try {
@@ -215,6 +216,7 @@ function InvoiceModal({ id, mailConfigured, onClose, onChanged, onSend, toast })
   async function act(body, msg) {
     try {
       const out = await api(`/api/admin/invoices/${id}`, { method: 'POST', body });
+      setErr(''); setFieldErr({});
       if (msg) toast(msg);
       await fetchIt(); await onChanged();
       return out;
@@ -299,10 +301,30 @@ function InvoiceModal({ id, mailConfigured, onClose, onChanged, onSend, toast })
             {!editing && !r.invoiced_at && (
               <>
                 <h3 style={{ fontSize: 19, marginTop: 20 }}>Verzoek om gegevens</h3>
-                <div className="small muted">
-                  {r.email ? <>E-mailadres: <strong>{r.email}</strong></> : 'Geen e-mailadres bekend. Vul het in bij Inzendingen → Aanpassen, of deel de link via WhatsApp.'}
-                  {r.invoice_requested_at && <> · laatste verzoek {formatShort(r.invoice_requested_at)}{r.invoice_request_count > 1 ? ` (${r.invoice_request_count}×)` : ''}</>}
-                </div>
+                {editEmail === null ? (
+                  <div className="small muted" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    {r.email ? <>E-mailadres: <strong style={{ color: 'var(--ink)' }}>{r.email}</strong></> : 'Geen e-mailadres bekend.'}
+                    <button className="btn btn-sm btn-ghost" style={{ minHeight: 30, padding: '2px 8px' }} onClick={() => { setEditEmail(r.email || ''); setFieldErr({}); setErr(''); }}>
+                      {r.email ? 'Wijzigen' : 'Toevoegen'}
+                    </button>
+                    {r.invoice_requested_at && <span>· laatste verzoek {formatShort(r.invoice_requested_at)}{r.invoice_request_count > 1 ? ` (${r.invoice_request_count}×)` : ''}</span>}
+                  </div>
+                ) : (
+                  <form style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, alignItems: 'flex-start' }}
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const ok = await act({ action: 'set_email', email: editEmail }, 'E-mailadres aangepast');
+                      if (ok) setEditEmail(null);
+                    }}>
+                    <div style={{ flex: '1 1 240px' }}>
+                      <input className={`input${fieldErr.email ? ' has-error' : ''}`} style={{ minHeight: 42 }} type="email" autoFocus
+                        aria-label="E-mailadres" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="naam@voorbeeld.nl" />
+                      {fieldErr.email && <div className="error-text">{fieldErr.email}</div>}
+                    </div>
+                    <button className="btn btn-sm btn-primary" style={{ minHeight: 42 }}>Opslaan</button>
+                    <button type="button" className="btn btn-sm btn-outline" style={{ minHeight: 42 }} onClick={() => { setEditEmail(null); setFieldErr({}); setErr(''); }}>Annuleren</button>
+                  </form>
+                )}
                 <div className="row-actions">
                   {r.email && (
                     <button className="btn btn-sm btn-primary" disabled={!mailConfigured} onClick={async () => { await onSend(r.id); await fetchIt(); }}>

@@ -83,7 +83,7 @@ Kiest een deelnemer extra (of alleen betaalde) foto's, dan vult ze in het formul
 
 **Importeren in DigiBoox** – klik in Facturen op **Export voor DigiBoox**, kies een provincie (of alle) en wie je wilt exporteren (standaard: *gegevens ontvangen, nog niet gefactureerd*). Je krijgt een Excel-bestand in precies het formaat van het relatie-importbestand van DigiBoox (Naam, Contactpersoon, E-mailadres, Telefoonnummer, Adres, Postcode, Stad, Land, Kvk-nummer, Btw-nummer, Iban, Notities). Staat de factuur op een bedrijf of op een ouder/verzorger, dan komt de deelnemer bij *Contactpersoon*. In *Notities* staan de shoot, de fotonummers en het bedrag. Wie bij meerdere shoots bestelde, staat er één keer in.
 
-Statussen: *Nog geen verzoek* → *Wacht op gegevens* → *Gegevens ontvangen* (te factureren) → *Gefactureerd*. Gegevens via een ander kanaal ontvangen? Kies **Zelf invullen**. De mailtekst pas je aan via **Mailtekst aanpassen**.
+Statussen: *Nog geen verzoek* → *Wacht op gegevens* → *Gegevens ontvangen* (te factureren) → *Gefactureerd*. Gegevens via een ander kanaal ontvangen? Kies **Zelf invullen**. Typfout in het e-mailadres? Open de bestelling en klik naast het adres op **Wijzigen** (of **Toevoegen** als er nog geen adres is); mail daarna het verzoek opnieuw. De mailtekst pas je aan via **Mailtekst aanpassen**.
 
 ## 8. Exporteren
 
